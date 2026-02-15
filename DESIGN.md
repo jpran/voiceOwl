@@ -26,6 +26,24 @@ MongoDB
 ```
 ---
 
+## Design Principles Applied
+### Backend
+- Modular NestJS architecture
+- DTO validation
+- Exception-driven control flow
+- Atomic Mongo updates
+- Proper indexing strategy
+- Separation of controller and service logic
+
+### Frontend
+- Reusable components
+- API abstraction layer
+- Pagination controlled by backend metadata
+- Disabled states based on server truth
+- Controlled scroll UX
+- Stateless rendering
+
+---
 ## Design Questions
 
 ### 1. How did you ensure idempotency?
@@ -137,25 +155,6 @@ To ensure consistent business state below rules enforced at service layer:
 - Only active sessions can transition to Complete State.
 - Completed or failed sessions are immutable.
 - Events cannot be added to non-active sessions.
-
----
-
-## Design Principles Applied
-### Backend
-- Modular NestJS architecture
-- DTO validation
-- Exception-driven control flow
-- Atomic Mongo updates
-- Proper indexing strategy
-- Separation of controller and service logic
-
-### Frontend
-- Reusable components
-- API abstraction layer
-- Pagination controlled by backend metadata
-- Disabled states based on server truth
-- Controlled scroll UX
-- Stateless rendering
 
 ---
 
