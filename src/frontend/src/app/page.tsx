@@ -39,10 +39,15 @@ export default function Home() {
     const handleCreate = async () => {
         if (!sessionIdInput.trim()) return;
 
-        await createSession(sessionIdInput);
-
-        setActiveSessionId(sessionIdInput);  // 🔥 Important
-        setOffset(0);
+        try {
+            await createSession(sessionIdInput);
+            setActiveSessionId(sessionIdInput);
+            setOffset(0);
+        } catch (err: any) {
+            setError(err.message || "Failed to create session");
+        } finally {
+            setLoading(false);
+        }
     };
 
     const handleAddEvent = async () => {
@@ -102,7 +107,7 @@ export default function Home() {
         <div className="container">
             <h2>Voice AI platform</h2>
 
-            {error && <div style={{ marginTop: 16, marginBottom: 16}} className="error-box">{error}</div>}
+            {error && <div style={{marginTop: 16, marginBottom: 16}} className="error-box">{error}</div>}
             {loading && <p>Loading...</p>}
 
             <section className="section">
@@ -141,7 +146,8 @@ export default function Home() {
                 </Select>
 
                 <div style={{marginTop: 20}}>
-                    <Button disabled={loading || !activeSessionId || !eventText.trim()} onClick={handleAddEvent}>Add Event</Button>
+                    <Button disabled={loading || !activeSessionId || !eventText.trim()} onClick={handleAddEvent}>Add
+                        Event</Button>
                 </div>
             </section>
 
