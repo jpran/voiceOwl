@@ -5,7 +5,7 @@ export type SessionDocument = Session & Document;
 
 @Schema({ timestamps: true })
 export class Session {
-    @Prop({ required: true, unique: true })
+    @Prop({ required: true })
     sessionId: string;
 
     @Prop({
@@ -28,3 +28,5 @@ export class Session {
 }
 
 export const SessionSchema = SchemaFactory.createForClass(Session);
+
+SessionSchema.index({ sessionId: 1 }, { unique: true });
